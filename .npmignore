@@ -1,0 +1,31 @@
+# Source files (dist is published instead)
+src/
+
+# Development files
+node_modules/
+*.log
+npm-debug.log*
+
+# Build tools
+rollup.config.js
+
+# Tests
+__tests__/
+*.test.js
+*.spec.js
+jest.config.js
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Other (keep source maps for debugging)
+

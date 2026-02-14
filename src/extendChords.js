@@ -1,0 +1,184 @@
+import * as INT from './intervals.js';
+import * as CHORD from './chordSymbols.js';
+
+export const DIM_TONIC = 1;
+export const DIM_SUBDOMINANT = 2;
+export const DIM_DOMINANT = 3;
+export const DIM_DOUBLE_DOMINANT = 4;
+export const DIM_OTHER_FUNCS = 5;
+
+export const MAJOR_CHORD_EXTEND_RULES = {
+  '0,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_69, CHORD.MAJOR_9, CHORD.MAJOR_7]],
+  '2,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '2,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '3,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.ALT]],
+  '3,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_69, CHORD.MAJOR_9, CHORD.MAJOR_7]],
+  '4,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.ALT]],
+  '4,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_7]],
+  '5,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_9, CHORD.MAJOR_a11]],
+  '5,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '6,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13]],
+  '6,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13]],
+  '7,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '7,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.ALT]],
+  '8,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_9]],
+  '8,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '9,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.ALT]],
+  '9,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.ALT]],
+  '10,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_9]],
+  '10,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.DOM_13, CHORD.DOM_7]],
+  '11,true': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_9]],
+  '11,false': [[CHORD.MAJOR, CHORD.MAJOR_2, CHORD.MAJOR_6, CHORD.MAJOR_7], [CHORD.MAJOR_7]],
+};
+
+export const MINOR_CHORD_EXTEND_RULES = {
+  '0,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_M7, CHORD.MINOR_7], [CHORD.MINOR_69, CHORD.MINOR_9_M7]],
+  '1,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '2,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '2,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '3,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '3,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '4,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '4,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '5,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9_M7]],
+  '5,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '7,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '7,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '8,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '8,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_69, CHORD.MINOR_9_M7, CHORD.MINOR_M7]],
+  '9,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '9,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '10,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '10,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_9]],
+  '11,true': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+  '11,false': [[CHORD.MINOR, CHORD.MAJOR_2, CHORD.MINOR_4, CHORD.MINOR_6, CHORD.MINOR_7], [CHORD.MINOR_M7]],
+};
+
+export const DOM_CHORD_EXTEND_RULES = {
+  '0,true': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '0,false': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '1,true': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '1,false': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '2,true': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '2,false': [[CHORD.DOM_7], [CHORD.DOM_7b9]],
+  '3,false': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '4,true': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '5,true': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '5,false': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '7,true': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '7,false': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT, CHORD.DOM_7b9]],
+  '9,true': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '9,false': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '10,true': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '10,false': [[CHORD.DOM_7, CHORD.DOM_9, CHORD.DOM_11], [CHORD.DOM_13]],
+  '11,true': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+  '11,false': [[CHORD.DOM_7, CHORD.DOM_7_a5], [CHORD.ALT]],
+};
+
+export const SUS_CHORD_EXTEND_RULES = {
+  '1,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '1,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '2,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '2,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '3,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '3,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '4,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '4,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '5,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '5,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '7,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '7,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '8,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '8,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '9,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '9,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '10,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '10,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '11,true': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+  '11,false': [[CHORD.SUS, CHORD.SUS_2, CHORD.SUS_7], [CHORD.SUS_13]],
+};
+
+export const AUG_CHORD_EXTEND_RULES = {
+  '0,true': [[CHORD.AUG], [CHORD.AUG_M7]],
+  '0,false': [[CHORD.AUG], [CHORD.DOM_7_a5]],
+  '1,true': [[CHORD.AUG], [CHORD.ALT]],
+  '1,false': [[CHORD.AUG], [CHORD.ALT]],
+  '2,true': [[CHORD.AUG], [CHORD.ALT]],
+  '2,false': [[CHORD.AUG], [CHORD.ALT]],
+  '3,true': [[CHORD.AUG], [CHORD.AUG_M7]],
+  '3,false': [[CHORD.AUG], [CHORD.AUG_M7]],
+  '4,true': [[CHORD.AUG], [CHORD.ALT]],
+  '4,false': [[CHORD.AUG], [CHORD.ALT]],
+  '5,true': [[CHORD.AUG], [CHORD.ALT]],
+  '5,false': [[CHORD.AUG], [CHORD.ALT]],
+  '7,true': [[CHORD.AUG], [CHORD.ALT]],
+  '7,false': [[CHORD.AUG], [CHORD.ALT]],
+  '8,true': [[CHORD.AUG], [CHORD.AUG_M7]],
+  '8,false': [[CHORD.AUG], [CHORD.AUG_M7]],
+  '9,true': [[CHORD.AUG], [CHORD.ALT]],
+  '9,false': [[CHORD.AUG], [CHORD.ALT]],
+  '11,true': [[CHORD.AUG], [CHORD.ALT]],
+  '11,false': [[CHORD.AUG], [CHORD.ALT]],
+};
+
+export const DIM_CHORD_EXTEND_RULES = {
+  '0,true': [[CHORD.DIM], [CHORD.HALFDIM_7, CHORD.HALFDIM_9]],
+  '0,false': [[CHORD.DIM], [CHORD.HALFDIM_7, CHORD.HALFDIM_9]],
+  '1,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '1,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '2,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '2,false': [[CHORD.HALFDIM_7, CHORD.DIM], [CHORD.HALFDIM_11, CHORD.HALFDIM_9]],
+  '3,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '3,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '4,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '4,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '5,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '5,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '7,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '7,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '8,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '8,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '9,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '9,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '10,true': [[CHORD.DIM], [CHORD.DIM_7]],
+  '10,false': [[CHORD.DIM], [CHORD.DIM_7]],
+  '11,true': [[CHORD.DIM], [CHORD.HALFDIM_7, CHORD.HALFDIM_9]],
+  '11,false': [[CHORD.DIM], [CHORD.HALFDIM_7, CHORD.HALFDIM_9]],
+};
+
+const EXTEND_CHORD_RULES = [
+  MAJOR_CHORD_EXTEND_RULES,
+  MINOR_CHORD_EXTEND_RULES,
+  DOM_CHORD_EXTEND_RULES,
+  SUS_CHORD_EXTEND_RULES,
+  AUG_CHORD_EXTEND_RULES,
+  DIM_CHORD_EXTEND_RULES,
+];
+
+export function extendChord(chordType, chordRoot, key) {
+  if (typeof key === 'number') {
+    const keyRoot = ((key % 12) + 12) % 12;
+    const isMajor = key >= 0;
+    const keyRootToChordRoot = ((chordRoot - keyRoot) % 12 + 12) % 12;
+    const ruleKey = `${keyRootToChordRoot},${isMajor}`;
+
+    for (const chordTypeExtRules of EXTEND_CHORD_RULES) {
+      if (chordTypeExtRules[ruleKey]) {
+        const [basicChords, extendedChords] = chordTypeExtRules[ruleKey];
+        if (basicChords.includes(chordType)) {
+          return extendedChords;
+        }
+      }
+    }
+  }
+  return [chordType];
+}
+
+export function getAllExtendedChords(chordType, chordRoot, key, includeOriginal = true) {
+  const extended = extendChord(chordType, chordRoot, key);
+  if (includeOriginal && !extended.includes(chordType)) {
+    return [chordType, ...extended];
+  }
+  return extended;
+}
+
